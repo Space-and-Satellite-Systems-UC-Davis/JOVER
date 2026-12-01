@@ -1,6 +1,6 @@
 #include "watchdog.h"
 
-void get_prescale_and_reload(int* pr, int* reload_value, int ms, int clock_speed_khz, int prescale_resolution) {
+void get_prescale_and_reload_Watchdog(int* pr, int* reload_value, int ms, int clock_speed_khz, int prescale_resolution) {
 	// Calculate the number of cycles in the time prescribed
 	int cycles = (ms) * clock_speed_khz;
 
@@ -18,47 +18,83 @@ void get_prescale_and_reload(int* pr, int* reload_value, int ms, int clock_speed
 		max_divider *= 2;
 	}
 
-	pr = pr > prescale_resolution - 1 ? prescale_resolution - 1  : pr;
+	*pr = (*pr) > prescale_resolution - 1 ? prescale_resolution - 1  : *pr;
 	divider = divider > max_divider ? max_divider : divider;
 
 	*reload_value = cycles / divider;
 }
 
 void watchdog_init(int ms) {
-	IWDG->KR = IWDG_START;
-	IWDG->KR = IWDG_ENABLE;
+	if (ms > IWDG_MAX_TIMEOUT || ms < 15) {
+		return;
+	}
 
-	int pr;
-	int RLR;
-	get_prescale_and_reload(&pr, &RLR, ms, LSI_FREQ, 8);
-
-	IWDG->PR = pr;
-
-	// Calculate Reload value given Prescaler
-	IWDG->RLR = RLR;
-
-	IWDG->KR = IWDG_KICK;
+	watchdog_iwdg_config(ms);
+	watchdog_interrupt_config(ms - 10);
 }
 
 void watchdog_interrupt_config(int ms) {
-	WATCHDOG_TIMER->DIER |= 1;
-	RCC->APB1ENR1 |= (1 << 4);
+	IWDG->KR = IWDG_START;
+	IWDG->KR = IWDG_ENABLE;
 
-	int PSC;
-	int ARR;
-	get_prescale_and_reload(&PSC, &ARR, ms, APB1_FREQ, 16);
+	// The power of two the prescale of the Watchdog counter will be
+	int pr;
+
+	// The Reload value for the Watchdog counter
+	int RLR;
+	get_prescale_and_reload_Watchdog(&pr, &RLR, ms, LSI_FREQ, 8);
+
+	IWDG->PR = pr;
+
+	IWDG->RLR = RLR;
+
+	IWDG->KR = IWDG_KICK;
+
+	RCC->APB1ENR1 |= (1 << 1);
+	WATCHDOG_TIMER->DIER |= 1;
+	WATCHDOG_TIMER->CR1 &= ~(1);
+	WATCHDOG_TIMER->CR1 |= (0b101 << 2);
+
+	int PSC, ARR = 1;
+
+	int cycles = (ms) * APB1_FREQ;
+	PSC = cycles >= 65535 ? 65535 : cycles;
+	ARR = cycles / PSC;
 
 	WATCHDOG_TIMER->PSC = PSC;
 
 	WATCHDOG_TIMER->ARR = ARR;
 
+	NVIC_EnableIRQ(TIM3_IRQn);
+
+	WATCHDOG_TIMER->CR1 |= 1;
+}
+
+void TIM3_IRQHandler() {
+	if (WATCHDOG_TIMER->SR) {
+		WATCHDOG_TIMER->SR = 0;
+		IWDG->KR = IWDG_KICK; // Kick the dog :(
+	}
 }
 
 void watchdog_iwdg_config(int ms) {
-	if (ms > IWDG_MAX_TIMEOUT || ms < 15) {
+	if (ms > 32768) {
 		return;
 	}
 
-	watchdog_interrupt_config(ms - 10);
-	watchdog_init(ms);
+	IWDG->KR = IWDG_START;
+	IWDG->KR = IWDG_ENABLE;
+
+	// The power of two the prescale of the Watchdog counter will be
+	int pr;
+
+	// The Reload value for the Watchdog counter
+	int RLR;
+	get_prescale_and_reload_Watchdog(&pr, &RLR, ms, LSI_FREQ, 8);
+
+	IWDG->PR = pr;
+
+	IWDG->RLR = RLR;
+
+	IWDG->KR = IWDG_KICK; // Kick the dog :(
 }

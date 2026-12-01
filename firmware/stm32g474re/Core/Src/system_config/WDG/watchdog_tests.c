@@ -5,12 +5,19 @@
 #include "GPIO/tests.h"
 
 TestStatus testFunction_Watchdog_Reset() {
-	watchdog_init(2000);
+	watchdog_iwdg_config(2000);
 	systick_init(1000);
 
 	systick_delay_ticks(2100);
 
-	gpio_test2();
-
 	return FAIL;
+}
+
+TestStatus testFunction_Watchdog_Stable() {
+	watchdog_init(1000);
+	systick_init(1000);
+
+	systick_delay_ticks(2100);
+
+	return PASS;
 }

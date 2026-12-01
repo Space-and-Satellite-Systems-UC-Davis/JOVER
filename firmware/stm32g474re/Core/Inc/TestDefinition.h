@@ -21,6 +21,7 @@ TestStatus testFunction_Nothing();
 extern TestStatus testFunction_UART_TXRX_Loopback();
 extern TestStatus testFunction_UART_TX_External();
 extern TestStatus testFunction_Watchdog_Reset();
+extern TestStatus testFunction_Watchdog_Stable();
 
 //-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
 //                           TEST REGISTRATION
