@@ -13,6 +13,7 @@ Documentation.md
 :titlesonly:
 
 components/UART.md
+components/RTC.md
 ```
 
 ## External documentation"

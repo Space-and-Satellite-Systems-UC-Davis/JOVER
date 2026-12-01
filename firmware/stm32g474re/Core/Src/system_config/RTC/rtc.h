@@ -8,7 +8,7 @@ void delay_loops(uint32_t count);
 
 /***************************** RTC CONFIGURATIONS ****************************/
 
-/*
+/**
  * Functions to interface with the STM32L476ZG's Internal RTC
  *
  */
