@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+/**
+ * @brief delays for *count* amount of time (10^7 is about 1 second)
+ */
 void delay_loops(uint32_t count);
 
 /***************************** RTC CONFIGURATIONS ****************************/
@@ -48,7 +51,7 @@ typedef enum Month{
 	/** @endcond */
 } Month;
 
-/*
+/**
  * @brief Days of the week from 1-7 (Monday-Sunday)
  */
 typedef enum Week{
@@ -70,7 +73,7 @@ typedef enum Week{
 #define RTC_WPR_WRITE_PROTECT_OFF 0xFF
 /** @endcond */
 
-/*
+/**
  * @brief Enumerates all possible RCC_BDCR_RTCSEL options
  */
 typedef enum RTCSEL {
@@ -83,7 +86,7 @@ typedef enum RTCSEL {
 } RTCSEL;
 
 
-/*
+/**
  * @brief Enumerates all possible RTC_CR_WUCKSEL options
  */
 typedef enum WUCKSEL {
