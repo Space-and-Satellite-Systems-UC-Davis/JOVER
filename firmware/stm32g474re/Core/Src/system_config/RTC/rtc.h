@@ -13,14 +13,18 @@ void delay_loops(uint32_t count);
  *
  */
 
-/// \hideenumvalues
+/**
+ * @hideenumvalues
+ * */
 typedef enum Oscillator{
 	LSI,
 	LSE,
 	//HSE If you really want to use this feel free to implement it yourself
 } Oscillator;
 
-/// \hideenumvalues
+/**
+ * @hideenumvalues
+ */
 typedef enum Month{
 	January = 1,
 	February,
@@ -36,7 +40,9 @@ typedef enum Month{
 	December
 } Month;
 
-/// \hideenumvalues
+/*
+ * @hideenumvalues
+ */
 typedef enum Week{
 	FORBIDDEN,
 	Monday,
@@ -54,7 +60,9 @@ typedef enum Week{
 #define RTC_WPR_WRITE_PROTECT_OFF 0xFF
 
 // Enumerates all possible RCC_BDCR_RTCSEL options
-/// \hideenumvalues
+/*
+ * @hideenumvalues
+ */
 typedef enum RTCSEL {
 	RTCSEL_NONE,
 	RTCSEL_LSE,
@@ -63,7 +71,9 @@ typedef enum RTCSEL {
 } RTCSEL;
 
 // Enumerates all possible RTC_CR_WUCKSEL options
-/// \hideenumvalues
+/*
+ * @hideenumvalues
+ */
 typedef enum WUCKSEL {
 	WUCKSEL_RTC_DIV16,
 	WUCKSEL_RTC_DIV8,
