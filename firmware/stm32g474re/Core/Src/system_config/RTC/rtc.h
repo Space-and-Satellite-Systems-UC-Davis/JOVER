@@ -13,13 +13,14 @@ void delay_loops(uint32_t count);
  *
  */
 
+/// \hideenumvalues
 typedef enum Oscillator{
 	LSI,
 	LSE,
 	//HSE If you really want to use this feel free to implement it yourself
 } Oscillator;
 
-
+/// \hideenumvalues
 typedef enum Month{
 	January = 1,
 	February,
@@ -35,6 +36,7 @@ typedef enum Month{
 	December
 } Month;
 
+/// \hideenumvalues
 typedef enum Week{
 	FORBIDDEN,
 	Monday,
@@ -52,6 +54,7 @@ typedef enum Week{
 #define RTC_WPR_WRITE_PROTECT_OFF 0xFF
 
 // Enumerates all possible RCC_BDCR_RTCSEL options
+/// \hideenumvalues
 typedef enum RTCSEL {
 	RTCSEL_NONE,
 	RTCSEL_LSE,
@@ -60,6 +63,7 @@ typedef enum RTCSEL {
 } RTCSEL;
 
 // Enumerates all possible RTC_CR_WUCKSEL options
+/// \hideenumvalues
 typedef enum WUCKSEL {
 	WUCKSEL_RTC_DIV16,
 	WUCKSEL_RTC_DIV8,
@@ -97,9 +101,9 @@ enum BKPDesignations {
  * NOTE : 'year' refers only to the tens and ones digits, so 23 in 2023
  *
  * @param year   The tens and ones digits of year to be set.
- * @param month  The month to be set. Has usable declarations in rtc.h
+ * @param month  The month to be set. Use Month enum from rtc.h
  * @param date   The date to be set.
- * @param day    The day to be set. Has usable declarations in rtc.h
+ * @param day    The day to be set. Use Week enum from rtc.h
  *
  * @returns None
  */
