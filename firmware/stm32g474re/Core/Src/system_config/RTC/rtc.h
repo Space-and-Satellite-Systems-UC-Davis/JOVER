@@ -8,25 +8,31 @@ void delay_loops(uint32_t count);
 
 /***************************** RTC CONFIGURATIONS ****************************/
 
+/** @cond */
 /**
  * Functions to interface with the STM32L476ZG's Internal RTC
  *
  */
-
-/** @cond */
-typedef enum Oscillator{
-	LSI,
-	LSE,
-	//HSE If you really want to use this feel free to implement it yourself
-} Oscillator;
-
 /** @endcond */
 
 /**
+ * @brief Available RTC oscillators (LSE, LSI, HSE)
+ */
+typedef enum Oscillator{
+	/** @cond */
+	LSI,
+	LSE,
+	//HSE If you really want to use this feel free to implement it yourself
+	/** @endcond */
+} Oscillator;
+
+
+
+/**
  * @brief Months of the year from 1-12 (January-December)
- * @hideenumvalues
  */
 typedef enum Month{
+	/** @cond */
 	January = 1,
 	February,
 	March,
@@ -39,13 +45,14 @@ typedef enum Month{
 	October,
 	November,
 	December
+	/** @endcond */
 } Month;
 
 /*
  * @brief Days of the week from 1-7 (Monday-Sunday)
- * @hideenumvalues
  */
 typedef enum Week{
+	/** @cond */
 	FORBIDDEN,
 	Monday,
 	Tuesday,
@@ -54,37 +61,40 @@ typedef enum Week{
 	Friday,
 	Saturday,
 	Sunday
+	/** @endcond */
 } Week;
 
-
+/** @cond */
 #define RTC_WPR_WRITE_PROTECT_ON_1 0xCA // RTC_WPR_WRITE_ON_1 and RTC_WPR_WRITE_ON_2 must be used together in the order they are presented
 #define RTC_WPR_WRITE_PROTECT_ON_2 0x53 // RTC_WPR_WRITE_ON_1 and RTC_WPR_WRITE_ON_2 must be used together in the order they are presented
 #define RTC_WPR_WRITE_PROTECT_OFF 0xFF
-
+/** @endcond */
 
 /*
  * @brief Enumerates all possible RCC_BDCR_RTCSEL options
- * @hideenumvalues
  */
 typedef enum RTCSEL {
+	/** @cond */
 	RTCSEL_NONE,
 	RTCSEL_LSE,
 	RTCSEL_LSI,
 	RTCSEL_HSE
+	/** @endcond */
 } RTCSEL;
 
 
 /*
  * @brief Enumerates all possible RTC_CR_WUCKSEL options
- * @hideenumvalues
  */
 typedef enum WUCKSEL {
+	/** @cond */
 	WUCKSEL_RTC_DIV16,
 	WUCKSEL_RTC_DIV8,
 	WUCKSEL_RTC_DIV4,
 	WUCKSEL_RTC_DIV2,
 	WUCKSEL_ck_spre,
 	WUCKSEL_ck_spre_EXTENDED_WUT,
+	/** @endcond */
 
 } WUCKSEL;
 
