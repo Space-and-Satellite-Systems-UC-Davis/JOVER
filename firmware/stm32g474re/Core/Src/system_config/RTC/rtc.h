@@ -132,7 +132,7 @@ enum BKPDesignations {
  * @param date   The date to be set.
  * @param day    The day to be set. Use Week enum from rtc.h
  *
- * @returns None
+ * @returns Sets the arguments to current date
  */
 void rtc_setCalendar(uint8_t year, Month month, uint8_t date, Week day);
 
@@ -142,9 +142,8 @@ void rtc_setCalendar(uint8_t year, Month month, uint8_t date, Week day);
  * @param hour    The hour to be set
  * @param minute  The minute to be set
  * @param second  The second to be set
- * @param None
  *
- * @returns None
+ * @returns Sets the arguments to current time
  */
 void rtc_setTime(uint8_t hour, uint8_t minute, uint8_t second);
 
